@@ -1,6 +1,56 @@
 const FOCUS_SECONDS = 25 * 60;
 const BREAK_SECONDS = 5 * 60;
 const STORAGE_KEY = "zenfocus.tasks.v3";
+const WEATHER_TR = {
+  113: "Açık",
+  116: "Parçalı bulutlu",
+  119: "Bulutlu",
+  122: "Kapalı",
+  143: "Sis",
+  176: "Yer yer yağmur",
+  179: "Yer yer kar",
+  182: "Yer yer sulu kar",
+  185: "Yer yer buzlanma",
+  200: "Gök gürültülü",
+  227: "Kar fırtınası",
+  230: "Tipi",
+  248: "Sis",
+  260: "Donan sis",
+  263: "Hafif çise",
+  266: "Çise",
+  281: "Donan çise",
+  284: "Yoğun donan çise",
+  293: "Hafif yağmur",
+  296: "Hafif yağmur",
+  299: "Orta şiddette yağmur",
+  302: "Orta şiddette yağmur",
+  305: "Kuvvetli yağmur",
+  308: "Kuvvetli yağmur",
+  311: "Hafif donan yağmur",
+  314: "Donan yağmur",
+  317: "Hafif sulu kar",
+  320: "Sulu kar",
+  323: "Hafif kar",
+  326: "Hafif kar",
+  329: "Orta şiddette kar",
+  332: "Orta şiddette kar",
+  335: "Yoğun kar",
+  338: "Yoğun kar",
+  350: "Dolu",
+  353: "Hafif sağanak",
+  356: "Sağanak",
+  359: "Şiddetli sağanak",
+  362: "Hafif sulu kar sağanağı",
+  365: "Sulu kar sağanağı",
+  368: "Hafif kar sağanağı",
+  371: "Kar sağanağı",
+  374: "Hafif dolu sağanağı",
+  377: "Dolu sağanağı",
+  386: "Gök gürültülü sağanak",
+  389: "Gök gürültülü kuvvetli yağmur",
+  392: "Gök gürültülü kar",
+  395: "Gök gürültülü yoğun kar",
+};
 
 const clockEl = document.getElementById("clock");
 const dateEl = document.getElementById("currentDate");
@@ -170,7 +220,11 @@ async function fetchWeather() {
     const current = data.current_condition?.[0];
     cityEl.textContent = city;
     tempEl.textContent = `${current.temp_C}°`;
-    weatherDescEl.textContent = current.lang_tr?.[0]?.value || current.weatherDesc?.[0]?.value || "Durum yok";
+    weatherDescEl.textContent =
+      current.lang_tr?.[0]?.value ||
+      WEATHER_TR[Number(current.weatherCode)] ||
+      current.weatherDesc?.[0]?.value ||
+      "Durum yok";
   } catch {
     cityEl.textContent = "Hava alınamadı";
     weatherDescEl.textContent = "Bağlantıyı kontrol edip yeniden deneyin.";
